@@ -5,8 +5,6 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "news/**"
   pull_request:
 
 permissions:
@@ -30,5 +28,16 @@ jobs:
             "github:kjanat/actionlint" = "1.17.1"
       - name: Biome
         run: biome check .
+      - name: Check out the inbox scripts
+        uses: actions/checkout@v7
+        with:
+          repository: garysassano/news-archive
+          # Same commit as the inbox call in news.yml.
+          ref: 7771b98824c5b7243957f164ee8b5d9ecba78c3a
+          path: .news-archive
+          sparse-checkout: inbox
+          persist-credentials: false
+      - name: News inbox tables
+        run: .news-archive/inbox/check.sh --news-dir news
       - name: actionlint
         run: actionlint .github/workflows/*.yml topics/github-actions/examples/*/*.yml

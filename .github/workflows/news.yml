@@ -1,87 +1,24 @@
 name: News
 
-# Filters the raw news-archive repository through news/filters.yaml and adds newly matched announcements to news/<inbox>.md.
+# Adds newly matched announcements from garysassano/news-archive to
+# news/<inbox>.md through the archive's shared inbox workflow.
 on:
   schedule:
     - cron: "47 5 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 concurrency:
   group: news
 
+permissions:
+  contents: read
+
 jobs:
-  update:
-    name: Update
-    runs-on: ubuntu-latest
+  inbox:
+    name: Inbox
+    uses: garysassano/news-archive/.github/workflows/inbox.yml@7771b98824c5b7243957f164ee8b5d9ecba78c3a # main
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - uses: actions/checkout@v7
-        with:
-          repository: garysassano/news-archive
-          path: .archives/news-archive
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Update topic inboxes
-        shell: bash
-        run: |
-          news/update.sh all --archives .archives | tee "$RUNNER_TEMP/added.tsv"
-
-      - name: Commit
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mapfile -t changed < <(git diff --name-only -- news)
-          if [[ "${#changed[@]}" -eq 0 ]]; then
-            echo "No new announcements"
-            exit 0
-          fi
-
-          added="$RUNNER_TEMP/added.tsv"
-          count=$(wc -l <"$added" | tr -d ' ')
-          if [[ "$count" -eq 0 ]]; then
-            headline="docs(news): sync announcement inboxes"
-            printf 'Updated inbox metadata from the announcement archives.\n' >"$RUNNER_TEMP/body.txt"
-          else
-            noun="entries"
-            [[ "$count" -eq 1 ]] && noun="entry"
-            headline="docs(news): track $count new announcement $noun"
-            awk -F'\t' '{printf "%s %s %s\n", $1, $2, $3}' "$added" >"$RUNNER_TEMP/body.txt"
-          fi
-
-          tmp="$(mktemp -d)"
-          trap 'rm -rf "$tmp"' EXIT
-
-          : >"$tmp/additions.jsonl"
-          for f in "${changed[@]}"; do
-            base64 -w0 "$f" >"$tmp/b64.txt"
-            jq -cn --arg path "$f" --rawfile contents "$tmp/b64.txt" \
-              '{path: $path, contents: $contents}' >>"$tmp/additions.jsonl"
-          done
-
-          jq -s \
-            --arg repo "$GITHUB_REPOSITORY" \
-            --arg branch "$GITHUB_REF_NAME" \
-            --arg head "$GITHUB_SHA" \
-            --arg headline "$headline" \
-            --rawfile body "$RUNNER_TEMP/body.txt" \
-            '{
-              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { url } } }",
-              variables: {input: {
-                branch: {repositoryNameWithOwner: $repo, branchName: $branch},
-                expectedHeadOid: $head,
-                message: {headline: $headline, body: $body},
-                fileChanges: {additions: .}
-              }}
-            }' "$tmp/additions.jsonl" >"$tmp/payload.json"
-
-          gh api graphql --input "$tmp/payload.json" --jq '.data.createCommitOnBranch.commit.url'
+      issues: write
+    with:
+      news-dir: news
