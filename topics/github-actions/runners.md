@@ -55,8 +55,48 @@ Because a standard Linux job may run on either cloud (see [Hosted runner fleet](
 
 Add it before the first step that deletes many files. Candidates are "free disk space" steps that remove preinstalled SDKs, `cargo clean` or removing `target/`, and cache restores that replace existing trees. Skip it on `ubuntu-slim`, which is a container rather than a VM.
 
-Run one- or two-line host tweaks like `mount -o remount,nodiscard` and `sysctl` tuning (such as `vm.dirty_background_ratio` or `vm.dirty_ratio`) directly in an inline `run:` step rather than pulling in a third-party GitHub Action, which adds supply-chain surface for commands trivial to audit inline.
-
 It is safe on ephemeral runners: the VM is discarded after the job, so blocks left untrimmed cost nothing. On a persistent self-hosted runner, run `fstrim` on a schedule instead of leaving the disk untrimmed. It only affects the filesystem it remounts; if the deleted files live on another mount, remount that one. [RunsOn](runs-on.md) runners run on AWS and do not need it.
 
 To repeat the measurement, run the TRIM benchmark workflow with `gh workflow run trim-benchmark.yml` and compare its `RESULT` lines with the raw results above.
+
+## Other throwaway Linux runner tweaks
+
+Because GitHub-hosted Linux VMs are discarded after each job, several durability defaults cost time without benefit on Azure-backed network disks. Each tweak is a few lines of shell — run them directly in an inline `run:` step rather than pulling in a third-party GitHub Action (such as `lockyer-labs/github-actions-hacks`, whose [runnersbench](https://runnersbench.com/) probes measured the rest of these) so you avoid unnecessary supply-chain risk for commands trivial to audit inline. Guard them with `if: runner.environment == 'github-hosted' && runner.os == 'Linux'` and skip `ubuntu-slim` (container, not a VM).
+
+- **Relax dirty-page writeback (`sysctl`):** Keeps short-lived build artifacts, cache unpacks, and test fixtures in RAM instead of flushing them to a slow network disk. Setting the ratio keys clears `dirty_bytes`/`dirty_background_bytes` automatically (writing `0` to `*_bytes` fails with `EINVAL` when ratio mode is already active). Note that `jdx/mr-boxington-action@v1` already raises `vm.dirty_background_ratio=50` and `vm.dirty_ratio=80` when `raise-dirty-page-limits` is on (default).
+
+  ```yaml
+  - name: Relax dirty-page writeback
+    if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+    run: sudo sysctl -w vm.dirty_background_ratio=50 vm.dirty_ratio=80 vm.dirty_expire_centisecs=60000 vm.dirty_writeback_centisecs=60000
+  ```
+
+- **Parallel Git checkout:** Before `actions/checkout` on large repositories, set `checkout.workers` to `0` (all CPUs) in system config — `--global` is ignored because `actions/checkout` points `HOME` at a temporary directory:
+
+  ```yaml
+  - name: Enable parallel git checkout
+    if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+    run: sudo git config --system checkout.workers 0
+  ```
+
+- **Faster `apt-get update` and `apt-get install`:** Skip translations, pdiffs, AppStream/DEP-11 metadata, `command-not-found` indexes, per-file `dpkg` `fsync()`, and `man-db` triggers. If the job only installs Ubuntu packages, disabling third-party files in `/etc/apt/sources.list.d/` (leaving `ubuntu.sources`) cuts `apt-get update` further:
+
+  ```yaml
+  - name: Speed up apt and dpkg
+    if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+    run: |
+      printf '%s\n' \
+        'Acquire::Languages "none";' \
+        'Acquire::PDiffs "false";' \
+        'Acquire::IndexTargets::deb::DEP-11::DefaultEnabled "false";' \
+        'Acquire::IndexTargets::deb::DEP-11-icons::DefaultEnabled "false";' \
+        'Acquire::IndexTargets::deb::DEP-11-icons-small::DefaultEnabled "false";' \
+        'Acquire::IndexTargets::deb::DEP-11-icons-hidpi::DefaultEnabled "false";' \
+        'Acquire::IndexTargets::deb::CNF::DefaultEnabled "false";' |
+        sudo tee /etc/apt/apt.conf.d/99ci-fast > /dev/null
+      echo 'force-unsafe-io' | sudo tee /etc/dpkg/dpkg.cfg.d/99ci-fast > /dev/null
+      sudo rm -f /var/lib/man-db/auto-update
+      echo 'man-db man-db/auto-update boolean false' | sudo debconf-set-selections
+  ```
+
+- **Docker overlayfs `metacopy` and optional `tmpfs` RAM disk:** Before any Docker step, enabling `overlay` `metacopy` avoids copying full files on `chown -R` / `chmod -R` layers (`sudo systemctl stop docker.socket docker containerd`, `sudo modprobe overlay && echo Y | sudo tee /sys/module/overlay/parameters/metacopy > /dev/null`, then restart `containerd` and `docker`). For Docker-heavy jobs whose images and layers fit comfortably in the runner's 16 GiB RAM, mounting a `tmpfs` (e.g. `size=8g,mode=0711`) and pointing `/etc/docker/daemon.json`'s `data-root` at it moves pulls, builds, and prunes off the network disk. Both restart Docker, so they stop any `services:` containers started before the step, and `metacopy` should not be enabled on long-lived runners that build untrusted images.
