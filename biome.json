@@ -3,6 +3,8 @@
   "files": {
     "includes": [
       "*.md",
+      "news/README.md",
+      "news/filters.yaml",
       ".github/**/*.yml",
       "topics/github-actions/**/*.md",
       "topics/github-actions/**/*.yml",
