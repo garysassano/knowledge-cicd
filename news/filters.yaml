@@ -1,27 +1,26 @@
-# Declarative announcement filters, one entry per news/<inbox>.md.
+# Announcement filters, one per inbox news/<inbox>.md.
 #
-# archive names the raw archive repository (garysassano/news-archive), sources
-# its data/ directories, and docs_dir the topic docs whose cited URLs
-# mark a post as documented. A post matches an inbox when:
+# sources names the garysassano/news-archive data/ directories to read, and
+# docs_dir the topic docs whose cited URLs mark a post as documented.
+# A post matches an inbox when:
 #   date >= min_date (if set)
-#   AND (any tag in tags OR title matches topic_title OR text matches topic_body)
+#   AND (any tag in tags OR title matches title OR text matches body)
 #   AND NOT (title matches title_exclude)
 #
-# Patterns are case-insensitive Oniguruma regexes (compiled by jq).
+# The keys are described in garysassano/news-archive inbox/README.md.
 
 cargo-caching:
-  archive: news-archive
   sources:
     - cargo-changelog
     - rust-releases
   min_date: "2025-01-01"
   docs_dir: topics/cargo-cache/docs
-  topic_title:
+  title:
     - "build-dir"
     - "build dir"
     - "cache"
     - "incremental"
-  topic_body:
+  body:
     - "build\\.build-dir"
     - "build-dir"
     - "build dir"
@@ -39,19 +38,18 @@ cargo-caching:
   title_exclude: []
 
 rust-blog:
-  archive: news-archive
   sources:
     - rust-blog
   min_date: "2025-01-01"
   docs_dir: topics/cargo-cache/docs
-  topic_title:
+  title:
     - "build dir"
     - "cache"
     - "miri"
     - "parallel frontend"
     - "cargo"
     - "rustup"
-  topic_body:
+  body:
     - "build-dir"
     - "build dir"
     - "build\\.warnings"
@@ -69,24 +67,22 @@ rust-blog:
     - "sponsor"
 
 github-actions:
-  archive: news-archive
   sources:
     - github-changelog
   min_date: "2025-01-01"
   docs_dir: topics/github-actions
   tags:
     - actions
-  topic_title:
+  title:
     - "GitHub Actions"
     - "Actions (runner|workflow|job|check|cache|artifact)"
     - "(hosted|self-hosted|larger|arm64|GPU) runners?"
-  topic_body: []
+  body: []
   title_exclude:
     - "Copilot"
     - "CodeQL \\d"
 
 runs-on:
-  archive: news-archive
   sources:
     - runs-on-releases
     - runs-on-action-releases
@@ -95,6 +91,6 @@ runs-on:
   tags:
     - runs-on
     - runs-on-action
-  topic_title: []
-  topic_body: []
+  title: []
+  body: []
   title_exclude: []

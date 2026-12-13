@@ -12,7 +12,7 @@ Read the topic's `AGENTS.md` before editing it; its rules and validation command
 ## Layout
 
 - `README.md`: index of topics; add a row when adding a topic.
-- `news/`: announcement inboxes filtered daily from `garysassano/news-archive` via `news/filters.yaml` and `news/update.sh`; each filter names the topic docs it marks as documented.
+- `news/`: announcement inboxes filtered daily from `garysassano/news-archive` through `news/filters.yaml` by the shared inbox workflow in `news-archive`; each filter names the topic docs it marks as documented. Validate them with `../news-archive/inbox/check.sh --news-dir news`.
 - `.github/workflows/`: `ci.yml` lints the root and the github-actions topic, `cargo-cache.yml` runs that topic's checks when it changes, plus the news sync and the Actions lockfile check.
 
 ## Validation
