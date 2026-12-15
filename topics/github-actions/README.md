@@ -32,4 +32,4 @@ Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 2. Replace placeholder names, paths (`app/`, `cdk/`, `terraform/`, `docker/`), regions, `vars.AWS_DEPLOY_ROLE`, runner labels, and environment names.
 3. Keep top-level `permissions: { contents: read }` and grant write/OIDC permissions only on the jobs that need them.
 4. Pin actions in your target repository with `gh actions-lock --no-narrow` (or commit SHAs) rather than relying on floating major tags alone.
-5. Run `actionlint` on the copied workflow before merging; CI uses the maintained fork [kjanat/actionlint](https://github.com/kjanat/actionlint), since `rhysd/actionlint` stalled at 1.7.12 without `parallel:` steps.
+5. Run [`jactionlint`](https://github.com/jdx/jactionlint) on the copied workflow before merging, as this repository's CI does; `rhysd/actionlint` stalled at 1.7.12 and rejects `parallel:` steps.

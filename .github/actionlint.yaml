@@ -1,3 +1,6 @@
+# jactionlint reads this file. The correctness profile runs actionlint's
+# checks; the examples are templates that keep floating major tags.
+profile: correctness
 self-hosted-runner:
   labels:
     - "cpu=12"
