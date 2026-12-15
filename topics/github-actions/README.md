@@ -1,6 +1,6 @@
 # GitHub Actions
 
-Agent-oriented reference notes and copyable, `actionlint`-verified examples for GitHub Actions workflows covering IaC deployments (CDK, Terraform), container builds, and repository maintenance.
+Agent-oriented reference notes and copyable, `jactionlint`-verified examples for GitHub Actions workflows covering IaC deployments (CDK, Terraform), container builds, and repository maintenance.
 
 Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 
@@ -22,7 +22,7 @@ Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 | Hosted runner fleet and images, self-hosted runner versions, slow file deletion on Azure-backed runners | [runners.md](runners.md)                               |
 | RunsOn stack upgrades, Flex label rules, isolation defaults, and runner changes by release              | [runs-on.md](runs-on.md)                               |
 | Trigger, cache, pinning, OIDC, and token security changes                                               | [security.md](security.md)                             |
-| Workflow syntax, artifacts, cache limits, and quotas                                                    | [workflow-features.md](workflow-features.md)           |
+| Workflow syntax, release-workflow patterns, artifacts, cache limits, and quotas                         | [workflow-features.md](workflow-features.md)           |
 | Announcement inbox from the GitHub Changelog                                                            | [news/github-actions.md](../../news/github-actions.md) |
 | Announcement inbox of RunsOn releases                                                                   | [news/runs-on.md](../../news/runs-on.md)               |
 
@@ -32,4 +32,4 @@ Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 2. Replace placeholder names, paths (`app/`, `cdk/`, `terraform/`, `docker/`), regions, `vars.AWS_DEPLOY_ROLE`, runner labels, and environment names.
 3. Keep top-level `permissions: { contents: read }` and grant write/OIDC permissions only on the jobs that need them.
 4. Pin actions in your target repository with `gh actions-lock --no-narrow` (or commit SHAs) rather than relying on floating major tags alone.
-5. Run `actionlint` on the copied workflow before merging; CI uses the maintained fork [kjanat/actionlint](https://github.com/kjanat/actionlint), since `rhysd/actionlint` stalled at 1.7.12 without `parallel:` steps.
+5. Run [`jactionlint`](https://github.com/jdx/jactionlint) on the copied workflow before merging, as this repository's CI does; `rhysd/actionlint` stalled at 1.7.12 and rejects `parallel:` steps.

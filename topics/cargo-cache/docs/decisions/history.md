@@ -14,6 +14,13 @@ When a decision in [`docs/decisions/README.md`](README.md) changes, append an en
 
 ## Entries
 
+### D9 — Target-mode unit-use pruning on Linux, and the Windows save cost
+
+- Changed: 2026-12-15
+- Prior conclusion: Target mode's package-name cleanup keeps every hash variant of a current package and has no byte, age, or generation bound, on every platform.
+- New conclusion: On Linux, from action v1.9.0 with mbx 2.0 or newer, the save step lets `mbx gc` remove replaced build units after about eight days without use, so a dependency update no longer leaves a permanent second copy of its dependents. Windows and macOS saves are unchanged. Object mode stays the qualified portable canary, and target mode still needs a multi-generation soak on each platform it runs on.
+- Reason: Source review of [action PR #130](https://github.com/jdx/mr-boxington-action/pull/130) and `tracksUnitUse()` in [`src/unit-use.ts`](https://github.com/jdx/mr-boxington-action/blob/v1.10.0/src/unit-use.ts), which is Linux-only; upstream's own measurement (aube, three trials) is in the PR, not repeated here. A production push on Windows with mbx 2.1.0 and action v1.10.0 spent 544.6 s archiving and uploading a new 2.95 GB target entry, almost all of it local `tar` with `zstd`, against 62.1 s on Linux; see [Windows target-mode evidence](../evidence/mr-boxington-target-mode-windows.md).
+
 ### D4, D7 and D9 — RunsOn v3.8.0 measurements
 
 - Changed: 2026-12-12

@@ -16,6 +16,23 @@ Reviewed: 2026-12-12.
 - **Docker** on Ubuntu and Windows images is Engine 29.1 with Compose 2.40 or later since 2026-02-09 (not on `ubuntu-slim`). ([Changelog](https://github.blog/changelog/2026-01-30-docker-and-docker-compose-version-upgrades-on-hosted-runners/))
 - **Custom images** for larger runners are generally available since 2026-03-26, can build on other custom images since 2026-06-18 ([Changelog](https://github.blog/changelog/2026-06-18-actions-build-custom-images-from-custom-images/)), and RHEL 9 and 10 base images are available for larger runners on Team and Enterprise Cloud since 2026-11-19. ([GA](https://github.blog/changelog/2026-03-26-custom-images-for-github-hosted-runners-are-now-generally-available/), [RHEL](https://github.blog/changelog/2026-11-19-red-hat-enterprise-linux-runner-images-now-generally-available/))
 
+## Heavy Rust builds on standard runners
+
+Standard runners in public repositories are free and unlimited with 4 vCPUs, 16 GB of RAM and a 14 GB SSD on Linux and Windows (private repositories get 2 vCPUs and 8 GB) ([reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). They build a large Rust workspace, but Windows makes it slow and the cache budget makes it fragile. Measured on 2026-12-15 on one public Tauri desktop workspace (about 1,430 build units, `mbx clippy` and `mbx nextest`, mbx 2.1.0 target mode):
+
+| Job                                           | `ubuntu-latest` | `windows-latest` |
+| --------------------------------------------- | --------------: | ---------------: |
+| Exact cache hit, no save                      |           6m06s |            7m17s |
+| New dependency key: restore, build, full save |           7m08s |           22m47s |
+| Cache evicted: cold build, then save          |    not measured | over 25m (timed out in the save) |
+| Release build without cache (installers)      |  4m38s (server) |              23m |
+
+- **Windows is the bottleneck.** The same commands took two to five times as long as on Linux (Clippy 2m12s against 24s, tests 8m15s against 3m54s), and saving a 2.95 GB target cache took 544.6 s, almost all in Git for Windows' `tar` with `zstd` ([evidence](../cargo-cache/docs/evidence/mr-boxington-target-mode-windows.md)). Exclude the workspace from Windows Defender (`Add-MpPreference -ExclusionPath`, guarded by `runner.os == 'Windows'`).
+- **The 10 GB cache budget runs out first.** Two Windows pushes and one Linux push of this workspace left 11.27 GB of entries, eviction removed the Windows target cache the next push needed, and that job rebuilt from scratch. Size `timeout-minutes` for a cold build plus a full save (45 minutes here), or raise the repository's cache limit (see [workflow-features.md](workflow-features.md#cache-limits)).
+- **Linux was not the problem.** Linux jobs finished in 4–7 minutes and ended before the Windows job in every run, so dropping them saves nothing on wall time.
+
+Move to bigger runners (larger GitHub runners, or [RunsOn](runs-on.md) in your own AWS account) when Windows wall time or cache eviction, not Linux, is what blocks you. In the cargo-cache topic, RunsOn with 32 vCPUs and `remote_cache: mbx` built a large workspace warm in 6.5 s on Linux ([D9](../cargo-cache/docs/decisions/README.md)). This archive has no Windows measurement on RunsOn.
+
 ## Self-hosted runners
 
 Registering a runner requires v2.329.0 or later, and a runner more than 30 days behind the latest release stops receiving jobs; on Enterprise Cloud full enforcement began on 2026-09-29. Runners with auto-update disabled, including ARC with `disableUpdate=true`, must be upgraded by hand. `GET /actions/runners/deprecations/{version}` returns the registration and runtime deprecation dates for a version. ([Enforcement](https://github.blog/changelog/2026-09-28-self-hosted-runner-version-enforcement-date-has-moved/), [API](https://github.blog/changelog/2026-09-03-github-actions-early-september-2026-updates/))

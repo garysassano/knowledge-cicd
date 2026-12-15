@@ -29,8 +29,7 @@ jobs:
           mise_toml: |
             [tools]
             biome = "2.6.10"
-            # Maintained fork: rhysd/actionlint stalled at 1.7.12, without parallel steps.
-            "github:kjanat/actionlint" = "1.17.1"
+            jactionlint = "2.7.2"
       - name: Biome
         run: biome check .
       - name: Read the inbox pin
@@ -49,5 +48,5 @@ jobs:
           persist-credentials: false
       - name: News inbox tables
         run: .news-archive/inbox/check.sh --news-dir news
-      - name: actionlint
-        run: actionlint .github/workflows/*.yml topics/github-actions/examples/*/*.yml
+      - name: jactionlint
+        run: jactionlint .github/workflows/*.yml topics/github-actions/examples/*/*.yml
