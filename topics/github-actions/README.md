@@ -1,6 +1,6 @@
 # GitHub Actions
 
-Agent-oriented reference notes and copyable, `actionlint`-verified examples for GitHub Actions workflows covering IaC deployments (CDK, Terraform), container builds, and repository maintenance.
+Agent-oriented reference notes and copyable, `jactionlint`-verified examples for GitHub Actions workflows covering IaC deployments (CDK, Terraform), container builds, and repository maintenance.
 
 Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 
@@ -22,7 +22,7 @@ Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 | Hosted runner fleet and images, self-hosted runner versions, slow file deletion on Azure-backed runners | [runners.md](runners.md)                               |
 | RunsOn stack upgrades, Flex label rules, isolation defaults, and runner changes by release              | [runs-on.md](runs-on.md)                               |
 | Trigger, cache, pinning, OIDC, and token security changes                                               | [security.md](security.md)                             |
-| Workflow syntax, artifacts, cache limits, and quotas                                                    | [workflow-features.md](workflow-features.md)           |
+| Workflow syntax, release-workflow patterns, artifacts, cache limits, and quotas                         | [workflow-features.md](workflow-features.md)           |
 | Announcement inbox from the GitHub Changelog                                                            | [news/github-actions.md](../../news/github-actions.md) |
 | Announcement inbox of RunsOn releases                                                                   | [news/runs-on.md](../../news/runs-on.md)               |
 
