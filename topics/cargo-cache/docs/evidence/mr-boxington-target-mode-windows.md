@@ -34,6 +34,14 @@ On the previous commit, whose primary key hit exactly, the Windows post step too
 - Unit-use pruning ([action PR #130](https://github.com/jdx/mr-boxington-action/pull/130), released in v1.9.0) runs only on Linux. `tracksUnitUse()` in [`src/unit-use.ts`](https://github.com/jdx/mr-boxington-action/blob/v1.10.0/src/unit-use.ts) returns true only when `process.platform === 'linux'`, and the Windows log has no unit-use report. Windows and macOS entries keep the earlier package-name pruning.
 - Every new dependency key on Windows pays the full save. Pushes that leave `Cargo.lock` and manifests unchanged hit the exact key and skip the save.
 
+## Follow-up: the repository cache budget
+
+Two pushes later, the same repository held 11.27 GB of Actions cache entries against the 10 GB default: one Windows target entry (1.89 GB), two Windows incremental-state entries keyed by commit (2.43 GB and 2.44 GB), one Linux target entry (1.99 GB), two Linux incremental-state entries (0.75 GB each), and mise tool caches. Eviction had removed the Windows target entry the next push needed, so that push's Windows job logged no cache hit, finished the restore step in 3 s, compiled from scratch (Clippy 9m24s, Test 9m49s), and was cancelled by its 25-minute job timeout while the post step was archiving the new target entry.
+
+- With the default target payload, each push to the default branch saves a new incremental-state entry keyed by commit. On Windows those were about 2.4 GB each, so two Windows pushes and one Linux push are enough to pass 10 GB.
+- A job timeout shorter than a cold build plus a full save leaves the next job cold as well. Size the timeout for the cold case, or raise the repository's cache limit.
+- Neither `incremental: "false"` nor object mode was measured here as a way to stay under the budget.
+
 ## Limitations
 
 - One job per platform, on one workload and one commit; no repeat samples.
