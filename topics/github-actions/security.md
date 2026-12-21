@@ -4,6 +4,8 @@ Platform changes that affect how workflows should be triggered, pinned, cached, 
 
 Reviewed: 2026-12-12.
 
+For tiered solo-maintainer release hardening when agents prepare changes for a human publisher, see [GitHub release security for a solo maintainer](release-security.md).
+
 ## Triggers and untrusted code
 
 - **`pull_request_target` is blocked by default in public repositories** since 2026-12-02 unless an Actions event policy explicitly allows it. Private and internal repositories are not affected. Prefer `pull_request`; if a workflow needs `pull_request_target`, add an allow rule and never check out the pull request head in it. ([Announcement](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/), [Enforcement](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/))
