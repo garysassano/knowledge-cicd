@@ -4,6 +4,7 @@ Filtered from `garysassano/news-archive` (`rust-blog`).
 
 | Date | Source | Title | Status | Link | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | rust-blog | Announcing rustup 1.29.4 | 🆕 | [Source](https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/) |  |
 | 2026-11-16 | rust-blog | Enabling the parallel frontend on nightly | 🆕 | [Source](https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/) |  |
 | 2026-11-12 | rust-blog | Announcing Rust 1.100.0 | ✅ | [Source](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/) | Documented in topics/cargo-cache/docs/concepts/cargo-path-coverage.md, topics/cargo-cache/docs/research/cargo-freshness-alternatives.md |
 | 2026-11-03 | rust-blog | Announcing rustup 1.29.3 | 🆕 | [Source](https://blog.rust-lang.org/2026/11/03/Rustup-1.29.3/) |  |

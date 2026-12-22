@@ -21,6 +21,7 @@ Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | Hosted runner fleet and images, self-hosted runner versions, slow file deletion on Azure-backed runners | [runners.md](runners.md)                               |
 | RunsOn stack upgrades, Flex label rules, isolation defaults, and runner changes by release              | [runs-on.md](runs-on.md)                               |
+| Solo-maintainer releases, threat tiers, agent credentials, tag rules, approvals, and immutable assets   | [release-security.md](release-security.md)             |
 | Trigger, cache, pinning, OIDC, and token security changes                                               | [security.md](security.md)                             |
 | Workflow syntax, release-workflow patterns, artifacts, cache limits, and quotas                         | [workflow-features.md](workflow-features.md)           |
 | Announcement inbox from the GitHub Changelog                                                            | [news/github-actions.md](../../news/github-actions.md) |

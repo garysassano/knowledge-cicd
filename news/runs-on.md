@@ -4,6 +4,7 @@ Filtered from `garysassano/news-archive` (`runs-on-releases`, `runs-on-action-re
 
 | Date | Source | Title | Status | Link | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | runs-on-releases | v3.8.1 | 🆕 | [Source](https://github.com/runs-on/runs-on/releases/tag/v3.8.1) |  |
 | 2026-12-10 | runs-on-releases | v3.8.0 | ✅ | [Source](https://github.com/runs-on/runs-on/releases/tag/v3.8.0) | Documented in topics/cargo-cache/docs/decisions/history.md, topics/cargo-cache/docs/deployments/runs-on/README.md, topics/cargo-cache/docs/providers/runs-on.md, topics/cargo-cache/docs/reference/compiler-cache-implementation.md |
 | 2026-12-07 | runs-on-releases | v3.7.1 | ✅ | [Source](https://github.com/runs-on/runs-on/releases/tag/v3.7.1) | Documented in topics/cargo-cache/docs/decisions/history.md, topics/cargo-cache/docs/deployments/runs-on/README.md, topics/cargo-cache/docs/providers/runs-on.md, topics/cargo-cache/docs/reference/compiler-cache-implementation.md, topics/cargo-cache/docs/reference/runson-cache-and-disk-details.md |
 | 2026-11-27 | runs-on-releases | v3.7.0 | ✅ | [Source](https://github.com/runs-on/runs-on/releases/tag/v3.7.0) | Documented in topics/cargo-cache/docs/decisions/history.md, topics/cargo-cache/docs/deployments/runs-on/README.md, topics/cargo-cache/docs/providers/runs-on.md, topics/cargo-cache/docs/reference/compiler-cache-implementation.md, topics/cargo-cache/docs/reference/runson-cache-and-disk-details.md |

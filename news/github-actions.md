@@ -4,6 +4,7 @@ Filtered from `garysassano/news-archive` (`github-changelog`).
 
 | Date | Source | Title | Status | Link | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | github-changelog | GitHub Apps now trust Actions workflows as credentials | 🆕 | [Source](https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/) |  |
 | 2026-12-08 | github-changelog | Secret scanning for GitHub Actions workflow logs is generally available | ✅ | [Source](https://github.blog/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/) | Documented in topics/github-actions/security.md |
 | 2026-12-08 | github-changelog | Dependabot self-hosted runners will require Docker 23+ | ➖ | [Source](https://github.blog/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/) | Not relevant to this topic's workflows (Copilot, Dependabot, CodeQL, billing, org administration, or macOS/Windows images) |
 | 2026-12-02 | github-changelog | pull_request_target enforcement begins December 2 | ✅ | [Source](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) | Documented in topics/github-actions/security.md |
