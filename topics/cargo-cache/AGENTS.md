@@ -27,7 +27,7 @@ The validation commands are local and have no production access; run them from `
 ```bash
 git diff --check
 python scripts/check_docs.py
-jactionlint examples/workflows/*.yml docs/research/runs-on-sccache/*.yml
+arbitre examples/workflows/*.yml docs/research/runs-on-sccache/*.yml
 yq eval-all --exit-status 'true' examples/workflows/*.yml examples/actions/*/action.yml docs/research/runs-on-sccache/*.yml
 (cd examples/actions/snapshot && go test ./...)
 ```

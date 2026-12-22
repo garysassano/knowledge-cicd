@@ -1,6 +1,6 @@
 # GitHub Actions
 
-Agent-oriented reference notes and copyable, `jactionlint`-verified examples for GitHub Actions workflows covering IaC deployments (CDK, Terraform), container builds, and repository maintenance.
+Agent-oriented reference notes and copyable, `arbitre`-verified examples for GitHub Actions workflows covering IaC deployments (CDK, Terraform), container builds, and repository maintenance.
 
 Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 
@@ -33,4 +33,4 @@ Maintenance rules for agents are in [AGENTS.md](AGENTS.md).
 2. Replace placeholder names, paths (`app/`, `cdk/`, `terraform/`, `docker/`), regions, `vars.AWS_DEPLOY_ROLE`, runner labels, and environment names.
 3. Keep top-level `permissions: { contents: read }` and grant write/OIDC permissions only on the jobs that need them.
 4. Pin actions in your target repository with `gh actions-lock --no-narrow` (or commit SHAs) rather than relying on floating major tags alone.
-5. Run [`jactionlint`](https://github.com/jdx/jactionlint) on the copied workflow before merging, as this repository's CI does; `rhysd/actionlint` stalled at 1.7.12 and rejects `parallel:` steps.
+5. Run [`arbitre`](https://github.com/jdx/arbitre) on the copied workflow before merging, as this repository's CI does; `rhysd/actionlint` stalled at 1.7.12 and rejects `parallel:` steps.
