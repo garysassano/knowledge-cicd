@@ -7,6 +7,7 @@ Use this page when you want the current answer without reading the full archive.
 For GitHub Actions Rust builds, start with:
 
 - A clean local `target/`.
+- On GitHub-hosted runners, [`mbx`](tools/mr-boxington.md) through `jdx/mr-boxington-action@v1`. This is the default in my own repositories, such as harsync and omnifob; it is a choice, not the result of a paired benchmark on hosted runners.
 - RunsOn Magic Cache with input-only `Swatinem/rust-cache` as the pragmatic default when RunsOn is available.
 - No Rust cache as the paired control.
 - `CARGO_INCREMENTAL=0` for a later `sccache` comparison.
