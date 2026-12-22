@@ -1,8 +1,0 @@
-self-hosted-runner:
-  labels:
-    - "cpu=12"
-    - "cpu=16"
-    - "family=m8a"
-    - "family=m8azn"
-    - "image=ubuntu24-full-x64"
-    - "extras=s3-cache"

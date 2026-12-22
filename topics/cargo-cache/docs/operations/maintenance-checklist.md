@@ -14,7 +14,7 @@ Use this checklist when refreshing the archive or copying its examples into a li
 - Re-check the released `runs-on/action@v2` metadata, `Mozilla-Actions/sccache-action`, and the selected `sccache` binary version before changing the compiler-cache or sticky-disk examples.
 - Re-check `jdx/mise-action` inputs and cache-key behavior when changing mise setup examples.
 - Re-check where inline `mise_toml` is written and where later build steps run; config discovery is path-sensitive.
-- Run `actionlint examples/workflows/*.yml` when `actionlint` is available.
+- Run `arbitre examples/workflows/*.yml`.
 - Parse all example YAML files after edits.
 
 ## Cargo Cache Semantics

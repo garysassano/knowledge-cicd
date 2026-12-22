@@ -14,6 +14,15 @@ Reviewed: 2026-12-12.
 - **Service containers** accept `entrypoint` and `command` overrides with Docker Compose semantics. ([Changelog](https://github.blog/changelog/2026-04-02-github-actions-early-april-2026-updates/))
 - **`workflow_dispatch`** accepts up to 25 inputs, and the dispatch API returns the created run's ID and URL with `return_run_details: true`; `gh workflow run` prints the run URL since v2.87.0. ([25 inputs](https://github.blog/changelog/2025-12-04-actions-workflow-dispatch-workflows-now-support-25-inputs/), [Run IDs](https://github.blog/changelog/2026-02-19-workflow-dispatch-api-now-returns-run-ids/))
 
+## Release workflows
+
+Patterns from a Rust desktop app whose tag-triggered release broke on steps no pull request ever ran:
+
+- **Run the release build before the tag.** Add `push: branches: [main]` and `pull_request` triggers with a `paths:` filter on what the release builds from (the release workflow itself, the packaged crate, `Cargo.lock`), and gate only the publishing job on `github.ref_type == 'tag'`. A YAML anchor (`paths: &release-inputs`, then `paths: *release-inputs`) keeps the two lists equal. Derive the tag from `github.ref_type == 'tag' && github.ref_name || inputs.tag`, not `github.event_name == 'push'`, once branch pushes also trigger the workflow.
+- **Skip the redundant build of a version bump.** The bump commit's tag builds the same source, so skip the build jobs on a branch push whose `github.event.head_commit.message` starts with the bump subject.
+- **Guard OS-specific steps by OS.** `if: runner.environment == 'github-hosted'` is valid on every OS, so a Windows-only step such as `Add-MpPreference` copied into a Linux job fails there; add `&& runner.os == 'Windows'`. No linter catches this, which is why the release build has to run before the tag.
+- **Fold one-step checks into CI.** A lockfile verify (`github/gh-actions-lock@verify`) runs as a job in `ci.yml` rather than its own workflow, so each push reports one workflow.
+
 ## Artifacts
 
 - **Non-zipped artifacts:** `actions/upload-artifact` and `actions/download-artifact` can transfer files without zipping, and single files can be viewed in the browser. ([Changelog](https://github.blog/changelog/2026-02-26-github-actions-now-supports-uploading-and-downloading-non-zipped-artifacts/))

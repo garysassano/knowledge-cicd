@@ -1,0 +1,11 @@
+# arbitre reads this file. The correctness profile runs actionlint's
+# checks; the examples are templates that keep floating major tags.
+profile: correctness
+self-hosted-runner:
+  labels:
+    - "cpu=12"
+    - "cpu=16"
+    - "family=m8a"
+    - "family=m8azn"
+    - "image=ubuntu24-full-x64"
+    - "extras=s3-cache"
