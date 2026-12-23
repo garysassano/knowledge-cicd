@@ -50,3 +50,13 @@ jobs:
         run: .news-archive/inbox/check.sh --news-dir news
       - name: arbitre
         run: arbitre .github/workflows/*.yml topics/github-actions/examples/*/*.yml
+
+  actions-lock:
+    name: Actions lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
