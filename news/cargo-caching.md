@@ -4,6 +4,7 @@ Filtered from `garysassano/news-archive` (`cargo-changelog`, `rust-releases`).
 
 | Date | Source | Title | Status | Link | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | rust-releases | Rust 1.101.0 | 🆕 | [Source](https://github.com/rust-lang/rust/releases/tag/1.101.0) |  |
 | 2026-11-12 | rust-releases | Rust 1.100.0 | 🆕 | [Source](https://github.com/rust-lang/rust/releases/tag/1.100.0) |  |
 | 2026-11-12 | cargo-changelog | Cargo 1.100 | 🆕 | [Source](https://doc.rust-lang.org/stable/cargo/CHANGELOG.html#cargo-1100-2026-11-12) |  |
 | 2026-10-01 | rust-releases | Rust 1.99.0 | 🆕 | [Source](https://github.com/rust-lang/rust/releases/tag/1.99.0) |  |
